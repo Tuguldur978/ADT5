@@ -1,48 +1,78 @@
-# You can remove 'pass' if you written code in the function
-# Each node is a list: [Data, Pointer]. A pointer of -1 means "points to nothing".
-
 # Exercise 1
 LinkedList = []
+for i in range(6):
+    LinkedList.append([-1, i + 1 if i < 5 else -1])
+
 FirstNode = -1
 FirstEmpty = 0
-# Write code here to fill LinkedList with 6 nodes (see README)
 
 
 def IsEmpty():
-    # Write your code here
-    pass
+    return FirstNode == -1
 
 
 def IsFull():
-    # Write your code here
-    pass
+    return FirstEmpty == -1
 
 
 # Exercise 2
 def Traverse():
-    # Write your code here
-    pass
+    values = []
+    current = FirstNode
+    while current != -1:
+        values.append(LinkedList[current][0])
+        current = LinkedList[current][1]
+    return values
 
 
 # Exercise 3
 def Search(Data):
-    # Write your code here
-    pass
+    current = FirstNode
+    while current != -1:
+        if LinkedList[current][0] == Data:
+            return current
+        current = LinkedList[current][1]
+    return -1
 
 
 def CountNodes():
-    # Write your code here
-    pass
+    count = 0
+    current = FirstNode
+    while current != -1:
+        count += 1
+        current = LinkedList[current][1]
+    return count
 
 
 # Exercise 4
 def InsertFront(Data):
-    # Write your code here
-    pass
+    global FirstNode, FirstEmpty
+    if IsFull():
+        return False
+
+    new_index = FirstEmpty
+    FirstEmpty = LinkedList[new_index][1]
+    LinkedList[new_index] = [Data, FirstNode]
+    FirstNode = new_index
+    return True
 
 
 # Exercise 5
 def InsertEnd(Data):
-    # Write your code here
-    pass
+    global FirstNode, FirstEmpty
+    if IsFull():
+        return False
 
+    new_index = FirstEmpty
+    FirstEmpty = LinkedList[new_index][1]
+    LinkedList[new_index] = [Data, -1]
+
+    if IsEmpty():
+        FirstNode = new_index
+    else:
+        current = FirstNode
+        while LinkedList[current][1] != -1:
+            current = LinkedList[current][1]
+        LinkedList[current][1] = new_index
+
+    return True
